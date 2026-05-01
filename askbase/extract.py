@@ -36,14 +36,20 @@ def _clean_docling_markdown(text: str) -> str:
 
 @lru_cache(maxsize=1)
 def _pdf_converter():
-  from docling.datamodel.base_models import InputFormat
-  from docling.datamodel.pipeline_options import (
-    AcceleratorOptions,
-    PdfPipelineOptions,
-    RapidOcrOptions,
-  )
-  from docling.document_converter import DocumentConverter, PdfFormatOption
-  from rapidocr import EngineType, LangDet, LangRec, ModelType, OCRVersion
+  try:
+    from docling.datamodel.base_models import InputFormat
+    from docling.datamodel.pipeline_options import (
+      AcceleratorOptions,
+      PdfPipelineOptions,
+      RapidOcrOptions,
+    )
+    from docling.document_converter import DocumentConverter, PdfFormatOption
+    from rapidocr import EngineType, LangDet, LangRec, ModelType, OCRVersion
+  except ImportError as error:
+    raise RuntimeError(
+      "PDF indexing dependencies are missing. Reinstall askbase with "
+      "`uv tool install --reinstall askbase`."
+    ) from error
 
   options = PdfPipelineOptions(
     do_ocr=True,

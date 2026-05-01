@@ -5,7 +5,7 @@ Question answering for local knowledge bases with exact source citations.
 ## Setup
 
 ```bash
-uv sync
+UV_PYTHON=3.13 uv tool install askbase
 ```
 
 Set these environment variables before indexing or asking questions:
