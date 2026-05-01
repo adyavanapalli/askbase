@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/askbase.png" alt="askbase logo" width="240">
+</p>
+
 # askbase
 
 Question answering for local knowledge bases with exact source citations.
